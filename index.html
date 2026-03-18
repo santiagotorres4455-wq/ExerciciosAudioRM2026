@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+
+<body>
+    <audio id="a1" controls muted onseeking="seeking1()" onseeked="seeking1()">
+        <source src="me003109.mp3">
+    </audio>
+    <br>
+    <button id="btnplay" onclick="play1()">play</button><br>
+    <button id="btnpause" onclick="pause1()">pause</button><br>
+    <button id="btnmuted" onclick="mute()">MUTED</button><br>
+    <button id="btnsetcursor" onclick="setCurTime()" type="button">Set time position to 5 seconds</button><br>
+    <button id="btngetPlaySpeed" onclick="getPlaySpeed()" type="button">What is playback speed?</button><br>
+    <button id="btnsetPlaySpeed" onclick="setPlaySpeed()" type="button">Set audio to be play in slow motion</button><br>
+    <button id="btnmyfunction" onclick="myfunction()">Try it</button><br>
+    <button onclick="load()" type="button">Change audio</button><br>
+    <button onclick="time()" type="button">Get audio length</button><br>
+    <button onclick="ended()" type="button">Has the audio ended?</button><br>
+
+    <p>0 = no information whether or not the audio is ready</p>
+    <p>1 = metadata for the audio is ready</p>
+    <p>2 = data for the current playback position is available, but not enough data to play next frame/millisecond</p>
+    <p>3 = data for the current and at least the next frame is available</p>
+    <p>4 = enough data available to start playing</p>
+    <p>Try seeking in the audio: <span id="mySpan"></span></p>
+    <script>
+        var a = document.getElementById("a1");
+       
+        function play1() {
+            a.play();
+        }
+        function pause1() {
+            a.pause();
+        }
+        function mute() {
+            a.muted = !a.muted;
+        }
+
+
+        function setCurTime() {
+            a.currentTime = 5;
+        }
+
+
+        function getPlaySpeed() {
+            alert(a.playbackRate);
+        }
+
+        function setPlaySpeed() {
+            a.playbackRate = 0.5;
+        }
+
+        function myfunction() {
+            var a = document.getElementById("a1").readyState;
+            document.getElementById("demo").innerHTML = a;
+        }
+
+        function seeking1() {
+            document.getElementById("mySpan").innerHTML = "Seeking: " + a.seeking;
+        }
+
+        function load() {
+            document.getElementById("a1").src = "fah.mp3";
+
+            document.getElementById("a1").load();
+        }
+        function time() {
+            alert(a.duration);
+        }
+        function ended() {
+            alert(a.ended);
+        } 
+    </script>
+    <p id="demo"></p>
+
+</body>
+
+</html>
